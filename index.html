@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartStock Pro | AI Inventory</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd"></script>
+    <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+</head>
+<body class="text-slate-200 min-h-screen flex flex-col bg-slate-950">
+    <nav class="p-4 flex justify-between items-center border-b border-purple-500/20 bg-slate-900/90 backdrop-blur-md sticky top-0 z-50">
+        <div class="flex items-center gap-3">
+            <div class="w-3 h-3 bg-purple-500 rounded-full shadow-[0_0_12px_#a855f7]"></div>
+            <span class="font-bold tracking-tighter text-lg">SmartStock <span class="text-purple-500">Pro</span></span>
+        </div>
+        <div id="status" class="text-[10px] text-slate-500 uppercase font-mono bg-slate-950 px-3 py-1 rounded-full">Ready</div>
+    </nav>
+
+    <main class="flex-grow p-6 grid grid-cols-1 lg:grid-cols-4 gap-6">
+        <div class="lg:col-span-3 video-container shadow-2xl relative bg-black rounded-3xl overflow-hidden border border-slate-800">
+            <video id="webcam" autoplay muted playsinline class="w-full h-full object-cover"></video>
+            <canvas id="canvas" class="absolute top-0 left-0 w-full h-full"></canvas>
+            <div id="scanner" class="scanner-line hidden"></div>
+            <div id="setupOverlay" class="absolute inset-0 z-40 flex flex-col items-center justify-center bg-slate-900/95 p-8 text-center">
+                <h2 class="text-2xl font-bold mb-2">Initialize Connection</h2>
+                <input type="text" id="roomId" placeholder="Room ID (e.g. MyStore77)" class="bg-slate-800 border border-slate-700 p-3 rounded-xl mb-4 text-center outline-none focus:border-purple-500">
+                <div class="flex gap-4">
+                    <button onclick="startMode('dashboard')" class="bg-purple-600 px-6 py-3 rounded-xl font-bold hover:bg-purple-500 transition-all">Dashboard (Tablet)</button>
+                    <button onclick="startMode('camera')" class="bg-slate-700 px-6 py-3 rounded-xl font-bold hover:bg-slate-600 transition-all">Camera (Phone)</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="controls" class="lg:col-span-1 flex flex-col gap-6 opacity-30 pointer-events-none transition-opacity duration-500">
+            <div class="glass p-6 rounded-3xl">
+                <p class="text-[10px] text-purple-400 uppercase font-black mb-4">Live Inventory</p>
+                <div class="flex items-center justify-between mb-4">
+                    <h2 id="count" class="text-7xl font-light text-white leading-none">0</h2>
+                    <div id="stockBadge" class="px-3 py-1 rounded-full text-[10px] font-bold bg-slate-700">STANDBY</div>
+                </div>
+                <div class="w-full h-4 bg-slate-800 rounded-full overflow-hidden p-0.5 border border-slate-700">
+                    <div id="gaugeFill" class="h-full bg-purple-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+            </div>
+            <div class="glass p-6 rounded-3xl">
+                <p class="text-[10px] text-slate-400 uppercase font-black mb-4">Thresholds</p>
+                <div class="space-y-4">
+                    <label class="text-[10px] block">MAX CAPACITY</label>
+                    <input type="number" id="maxStock" value="5" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-2 text-sm text-purple-400">
+                    <label class="text-[10px] block">LOW ALERT</label>
+                    <input type="number" id="lowStock" value="2" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-2 text-sm text-purple-400">
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

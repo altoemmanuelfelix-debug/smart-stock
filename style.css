@@ -1,0 +1,11 @@
+.glass { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(16px); border: 1px solid rgba(168, 85, 247, 0.2); }
+.video-container { aspect-ratio: 16 / 9; }
+.scanner-line {
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #a855f7, transparent);
+    animation: scan 4s ease-in-out infinite;
+    position: absolute; width: 100%; z-index: 5; pointer-events: none;
+}
+@keyframes scan { 0%, 100% { top: 0%; opacity: 0; } 50% { top: 100%; opacity: 0.5; } }
+.status-critical { background: #ef4444 !important; color: white; box-shadow: 0 0 15px rgba(239, 68, 68, 0.4); }
+.status-good { background: #10b981 !important; color: white; box-shadow: 0 0 15px rgba(16, 185, 129, 0.4); }
